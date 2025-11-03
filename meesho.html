@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KV shopping</title>
+    <link rel="stylesheet" href="meesho.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>🛍️ KV shopping</h1>
+            </div>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search for products, brands and more">
+            </div>
+            <div class="header-icons">
+                <div class="icon-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div class="icon-item">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Categories Section -->
+    <div class="categories-section">
+        <div class="categories-container">
+            <div class="category-item" data-category="all">
+                <i class="fas fa-th-large"></i>
+                <span>All</span>
+            </div>
+            <div class="category-item" data-category="fashion">
+                <i class="fas fa-tshirt"></i>
+                <span>Fashion</span>
+            </div>
+            <div class="category-item" data-category="electronics">
+                <i class="fas fa-mobile-alt"></i>
+                <span>Electronics</span>
+            </div>
+            <div class="category-item" data-category="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="category-item" data-category="beauty">
+                <i class="fas fa-spa"></i>
+                <span>Beauty</span>
+            </div>
+            <div class="category-item" data-category="kitchen">
+                <i class="fas fa-utensils"></i>
+                <span>Kitchen</span>
+            </div>
+            <div class="category-item" data-category="toys">
+                <i class="fas fa-gamepad"></i>
+                <span>Toys</span>
+            </div>
+            <div class="category-item" data-category="sports">
+                <i class="fas fa-dumbbell"></i>
+                <span>Sports</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Products Section -->
+        <div class="products-section">
+            <div class="section-header">
+                <h2 id="sectionTitle">All Products</h2>
+                <div class="sort-options">
+                    <select id="sortSelect">
+                        <option value="default">Sort by</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+            </div>
+            <div id="productsGrid" class="products-grid"></div>
+        </div>
+
+        <!-- Cart Sidebar -->
+        <div id="cartSidebar" class="cart-sidebar">
+            <div class="cart-header">
+                <h3>Shopping Cart</h3>
+                <button class="close-cart" onclick="toggleCart()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="cartItems" class="cart-items">
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Your cart is empty</p>
+                    <p class="empty-cart-text">Add items to get started</p>
+                </div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total: ₹<span id="cartTotal">0</span></span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="product-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalContent" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <script src="meesho.js"></script>
+</body>
+</html>
